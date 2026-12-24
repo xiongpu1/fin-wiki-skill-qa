@@ -166,7 +166,8 @@ def cross_candidates(pages, tickers):
     return out
 
 
-def build(cfg, reviewed):
+def build(cfg, reviewed, screen=None):
+    """screen: manually screened list of {id, evidence, keep, reason}; without it, sample at random (pilot)."""
     pages, items = load()
     rng = random.Random(cfg["seed"])
     out, seen, unique = [], set(), []
@@ -177,7 +178,14 @@ def build(cfg, reviewed):
             unique.append((r, f))
     for k, n in cfg["single_page"].items():
         pool = [(r, f) for r, f in unique if kind(f) == k]
-        for r, f in rng.sample(pool, n):
+        if screen:
+            keep = [x["id"] for x in screen if x["keep"] and x["evidence"] == k]
+            by_id = {r["id"]: (r, f) for r, f in pool}
+            chosen = [by_id[i] for i in keep]
+            assert len(chosen) == n, (k, len(chosen))
+        else:
+            chosen = rng.sample(pool, n)
+        for r, f in chosen:
             out.append({"id": r["id"], "type": "single", "evidence": k, "question": r["question"],
                         "gold": float(r["program_answer"]), "operands": sorted(operands(f["qa"]["program"])),
                         "pages": [f["filename"]], "program": f["qa"]["program"]})
@@ -205,7 +213,9 @@ if __name__ == "__main__":
             print(json.dumps(c, ensure_ascii=False))
     else:
         src = ROOT / f"data/questions/{cfg['name']}_cross_reviewed.jsonl"
-        q = build(cfg, [json.loads(x) for x in src.read_text(encoding="utf-8").splitlines() if x])
+        scr = ROOT / f"data/questions/{cfg['name']}_screen.jsonl"
+        screen = [json.loads(x) for x in scr.read_text(encoding="utf-8").splitlines()] if scr.exists() else None
+        q = build(cfg, [json.loads(x) for x in src.read_text(encoding="utf-8").splitlines() if x], screen)
         text = "\n".join(json.dumps(x, ensure_ascii=False) for x in q) + "\n"
         (ROOT / f"data/questions/{cfg['name']}.jsonl").write_text(text, encoding="utf-8")
         print(len(q), "questions")

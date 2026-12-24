@@ -1,5 +1,6 @@
 """Three ways to organise the same filings: raw chunks, a light fact graph, a compiled fact wiki."""
 import collections
+import hashlib
 import json
 import re
 
@@ -44,6 +45,16 @@ def header(p):
 
 
 def embed(texts, model):
+    """Normalised embeddings, cached on disk by content."""
+    key = hashlib.sha256("\0".join([model, *texts]).encode()).hexdigest()[:24]
+    path = CACHE / f"vec/{key}.npy"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.save(path, _embed(texts, model))
+    return np.load(path)
+
+
+def _embed(texts, model):
     if model not in _model:
         _model[model] = TextEmbedding(model, cache_dir=str(CACHE / "fastembed"))
     v = np.array(list(_model[model].embed(texts, batch_size=64)))
@@ -63,7 +74,7 @@ class Index:
         self.bm = BM25Okapi([words(u["text"]) for u in units])
 
     def rank(self, query):
-        q = embed(["Represent this sentence for searching relevant passages: " + query], self.model)[0]
+        q = _embed(["Represent this sentence for searching relevant passages: " + query], self.model)[0]
         order = np.argsort(-(self.vec @ q), kind="stable")
         if self.mode == "vector":
             return [int(i) for i in order]
@@ -194,6 +205,25 @@ def wiki_units(pages, facts):
                 head = title + "\nSources: " + ", ".join(f"{a} = {p}" for p, a in alias.items())
                 units.append({"id": title, "text": head + "\n" + "\n".join(_entry(e, alias) for e in g), "pages": src})
     return units
+
+
+class WikiGuide:
+    """The wiki as a table of contents: wiki entries (at most half of the budget) say which filing pages hold
+    the metric; the best matching source text of exactly those pages fills the rest."""
+
+    def __init__(self, wiki_index, raw_index):
+        self.wiki, self.raw = wiki_index, raw_index
+
+    def search(self, query, budget):
+        out = self.wiki.search(query, budget // 2)
+        cited = {p for u in out for p in u["pages"]}
+        used = sum(tokens(u["text"]) for u in out)
+        for i in self.raw.rank(query):
+            u = self.raw.units[i]
+            if u["pages"][0] in cited and used + tokens(u["text"]) <= budget:
+                out.append(u)
+                used += tokens(u["text"])
+        return out
 
 
 class Graph:

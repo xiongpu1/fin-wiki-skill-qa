@@ -12,18 +12,19 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 from .data import ROOT, load, numbers, page_text
-from .kb import Graph, Index, extract_facts, header, raw_units, wiki_units
+from .kb import Graph, Index, WikiGuide, extract_facts, header, raw_units, wiki_units
 
-# name: (knowledge base, agent?, skill?)
+# name: (knowledge base, agent?, final check: None | "skill" | "plain")
+# "plain" is the control for the skill: the same extra turn, without the rules.
 CONFIGS = {
-    "naive_rag": ("raw_vector", False, False),
-    "hybrid_rag": ("raw", False, False),
-    "graph_rag": ("graph", False, False),
-    "agent_raw": ("raw", True, False),
-    "ours": ("wiki", True, True),
-    "ours_wo_wiki": ("raw", True, True),
-    "ours_wo_agent": ("wiki", False, True),
-    "ours_wo_skill": ("wiki", True, False),
+    "naive_rag": ("raw_vector", False, None),
+    "hybrid_rag": ("raw", False, None),
+    "graph_rag": ("graph", False, None),
+    "agent_raw": ("raw", True, None),
+    "ours": ("wiki", True, "skill"),
+    "ours_wo_wiki": ("raw", True, "skill"),
+    "ours_wo_agent": ("wiki", False, "skill"),
+    "ours_wo_skill": ("wiki", True, "plain"),
 }
 
 BASE = """You answer numeric questions about companies' annual reports using only the evidence provided.
@@ -38,6 +39,9 @@ SEARCH: words to look up in the knowledge base (search again with other words, a
 OPEN: id of one filing page to read in full
 or the final EXPRESSION and EVIDENCE lines.
 Stop after the action; the system replies with the result."""
+
+CHECK = """Before this answer is accepted, check the expression against the evidence above{rules}
+Then repeat the two final lines (EXPRESSION and EVIDENCE), corrected if needed, unchanged if already right."""
 
 PAGE_ID = r"[A-Z.]+/\d{4}/page_\d+\.pdf"
 
@@ -111,9 +115,9 @@ def show(units):
 
 
 def solve(q, conf, kbs, pages, llm, cfg, skill):
-    kb_name, agent, use_skill = CONFIGS[conf]
+    kb_name, agent, check = CONFIGS[conf]
     kb = kbs[kb_name]
-    system = BASE + (AGENT.format(n=cfg["max_steps"]) if agent else "") + ("\n\nSKILL\n" + skill if use_skill else "")
+    system = BASE + (AGENT.format(n=cfg["max_steps"]) if agent else "")
     usage = {"in": 0, "out": 0, "calls": 0}
     seen, trace, expr, evidence, status = "", [], "", [], "bad_format"
     t0 = time.time()
@@ -156,6 +160,17 @@ def solve(q, conf, kbs, pages, llm, cfg, skill):
         if act:
             seen += "\n" + res
         msgs += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"RESULT\n{res}\n\n({left - 1} steps left)"}]
+    if check and status == "ok":
+        # The rules arrive only after an answer exists, so they cannot influence the search.
+        rules = " and these calculation rules:\n" + skill if check == "skill" else "."
+        msgs += [{"role": "assistant", "content": reply}, {"role": "user", "content": CHECK.format(rules=rules)}]
+        reply, u = llm.text(msgs, 1500)
+        for k in usage:
+            usage[k] += u[k]
+        act, arg, ev = parse(reply, final=True)
+        trace.append({"before_check": expr, "reply": reply})
+        if evaluate(arg) is not None:
+            expr, evidence = arg, ev or evidence
     pred = evaluate(expr) if status == "ok" else None
     if status == "ok" and pred is None:
         status = "bad_expression"
@@ -205,7 +220,8 @@ def main():
           f"{sum(r['truncated'] for r in facts.values())} truncated and {sum(not r['facts'] for r in facts.values())} empty pages, "
           f"{time.time() - t0:.0f}s", flush=True)
     raw, wiki, em = raw_units(pages), wiki_units(pages, facts), cfg["embed_model"]
-    kbs = {"raw": Index(raw, em), "wiki": Index(wiki, em)}
+    kbs = {"raw": Index(raw, em), }
+    kbs["wiki"] = WikiGuide(Index(wiki, em), kbs["raw"])
     kbs["raw_vector"] = Index(raw, em, "vector", vec=kbs["raw"].vec)
     kbs["graph"] = Graph(pages, facts, kbs["raw"], em)
     print(f"units: raw {len(raw)}, wiki {len(wiki)}, graph {len(kbs['graph'].nodes)}, {time.time() - t0:.0f}s", flush=True)

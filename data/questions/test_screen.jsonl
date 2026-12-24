@@ -1,0 +1,205 @@
+{"id": "finqa_dev_66", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2124", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_test_370", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3226", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_1255", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_44", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_4008", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_483", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_6193", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_5867", "evidence": "T", "keep": false, "reason": "question gives away an operand"}
+{"id": "finqa_train_2831", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2101", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3602", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2970", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_4681", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_4482", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_948", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_4316", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_test_852", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_6136", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_6226", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_435", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_867", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_2694", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2269", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_6036", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2421", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_4073", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_6044", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_6004", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_827", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_test_45", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_6028", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_880", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_5664", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_108", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_2473", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2335", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_4826", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_5548", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_563", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2195", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_test_1087", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_457", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_3818", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_274", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_2114", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_5318", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_5327", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_3003", "evidence": "T", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_3364", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_471", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_781", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3253", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_108", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_test_510", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_4481", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_702", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3800", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_test_635", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_1694", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3152", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_1701", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_1982", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_4689", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_test_657", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_dev_248", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_525", "evidence": "X", "keep": false, "reason": "question gives away an operand"}
+{"id": "finqa_dev_627", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_4396", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_6222", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1018", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_dev_189", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_3768", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_5625", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_2325", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_5840", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_test_227", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_4598", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_dev_866", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_5747", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_5543", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_dev_494", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1475", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2918", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_test_556", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_4245", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1602", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2873", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_6082", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_3335", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_4017", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_6080", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_270", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1311", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_772", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2245", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1434", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_6156", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_1777", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_test_213", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5389", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_205", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_3583", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_test_572", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_dev_287", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_1824", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_423", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_2854", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_985", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2759", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_3470", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2608", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_4373", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5375", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_6020", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_test_355", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_3838", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5942", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5438", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_6042", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_4422", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_4917", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_345", "evidence": "X", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_2021", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_3938", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_3153", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_4410", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5884", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_4526", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1741", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_5724", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_4035", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2106", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_402", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_145", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_532", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_506", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1684", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1151", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_730", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_609", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_5222", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_5642", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_6164", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_3582", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_5890", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_77", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_773", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_test_961", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_test_1107", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_5797", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_565", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_test_551", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_229", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_1182", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2302", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1969", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_532", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_4147", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_771", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2780", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2318", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1209", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2229", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2896", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1077", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_test_902", "evidence": "TX", "keep": false, "reason": "question gives away an operand"}
+{"id": "finqa_test_110", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2356", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1286", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_test_82", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_69", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_2288", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_664", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_168", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_748", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_382", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_3542", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1125", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_82", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_963", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_2096", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_718", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_587", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_test_203", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_3881", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_1440", "evidence": "TX", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_3534", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_train_2032", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_test_319", "evidence": "TX", "keep": true, "reason": ""}
+{"id": "finqa_dev_500", "evidence": "TX", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_3513", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_3863", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_dev_519", "evidence": "T", "keep": false, "reason": "question ambiguous or misdescribes the figure"}
+{"id": "finqa_train_1343", "evidence": "T", "keep": true, "reason": ""}
+{"id": "finqa_train_1775", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2000", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_5671", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_test_1030", "evidence": "X", "keep": false, "reason": "gold answer contradicts the filing or the question"}
+{"id": "finqa_train_4759", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_6116", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_4509", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2810", "evidence": "X", "keep": true, "reason": ""}
+{"id": "finqa_train_2165", "evidence": "TX", "keep": true, "reason": ""}

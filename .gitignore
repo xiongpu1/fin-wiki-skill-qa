@@ -6,3 +6,4 @@ data/raw/
 data/cache/
 *.log
 .pytest_cache/
+核对/

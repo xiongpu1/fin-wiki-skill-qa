@@ -1,0 +1,25 @@
+{
+    "name": "test",
+    "companies": [
+        "AMT",
+        "AON",
+        "C",
+        "GPN",
+        "GS",
+        "HII",
+        "IP",
+        "UNP"
+    ],
+    "seed": 20261225,
+    "single_page": {
+        "T": 50,
+        "X": 50,
+        "TX": 50
+    },
+    "context_tokens": 4500,
+    "search_tokens": 1800,
+    "max_steps": 6,
+    "temperature": 0.0,
+    "model": "qwen3-vl-30b-a3b",
+    "embed_model": "BAAI/bge-small-en-v1.5"
+}
