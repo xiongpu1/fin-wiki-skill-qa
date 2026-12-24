@@ -1,0 +1,22 @@
+{
+    "name": "pilot",
+    "companies": [
+        "IPG",
+        "AWK",
+        "AAPL",
+        "PPG",
+        "RSG"
+    ],
+    "seed": 20261224,
+    "single_page": {
+        "T": 7,
+        "X": 7,
+        "TX": 6
+    },
+    "context_tokens": 4500,
+    "search_tokens": 1800,
+    "max_steps": 6,
+    "temperature": 0.0,
+    "model": "qwen3-vl-30b-a3b",
+    "embed_model": "BAAI/bge-small-en-v1.5"
+}
