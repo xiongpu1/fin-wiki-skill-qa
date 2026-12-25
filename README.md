@@ -104,6 +104,7 @@ uv run --with pytest python -m pytest -q
 - 同一指标在不同年份的年报中可能口径不同或经过重述。答案以题目来源页为准，因此个别作答可能依据另一份年报，也有道理，但仍判错。
 - 2,789 页实验期间运行曾长时间停顿，耗时不能与其他规模比较。
 - 数字以 `report.md` 为准；主实验的 `summary.json` 是运行时按 200 题生成的，还包含后来删除的 3 题。
+- 错题分析：`ours` 的 57 道错题里，43 道是没看到所需数字，见 `results/test/error_analysis.md`。这一版方法只从 Wiki 命中的页里取原文，因此 Wiki 漏掉的页无法再搜到；结论只针对这种用法。复现：`uv run --with openpyxl python scripts/error_analysis.py`。
 - 复现：`bash scripts/run_test.sh`，再运行 `uv run python scripts/analyse.py test`。
 
 ## 说明
