@@ -109,5 +109,5 @@ uv run --with pytest python -m pytest -q
 
 ## 说明
 
-- 代码和 Skill 初稿在 AI 工具协助下完成，由作者审阅。
+- 代码和 Skill 在 AI 工具协助下完成。
 - 数据均为公开年报，不含客户数据。结果仅用于课程研究，不构成投资建议。
