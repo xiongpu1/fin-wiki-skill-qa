@@ -26,7 +26,21 @@ CONFIGS = {
     "ours_wo_wiki": ("raw", True, "skill"),
     "ours_wo_agent": ("wiki", False, "skill"),
     "ours_wo_skill": ("wiki", True, "plain"),
+    "ms_graphrag": ("ms", False, None),  # added after the main test, see scripts/ms_graphrag.py
 }
+MAIN = [c for c in CONFIGS if c != "ms_graphrag"]
+
+
+
+class Contexts:
+    """Contexts built beforehand by the official Microsoft GraphRAG local search, one per question."""
+
+    def __init__(self, path):
+        self.of = json.loads(path.read_text(encoding="utf-8"))
+
+    def search(self, query, budget):
+        return [{"id": "ms_graphrag", "text": self.of[query]}]
+
 
 BASE = """You answer numeric questions about companies' annual reports using only the evidence provided.
 Think briefly, then finish with exactly these two lines:
@@ -211,7 +225,7 @@ def summarise(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/pilot.json")
-    ap.add_argument("--only", nargs="*", default=list(CONFIGS))
+    ap.add_argument("--only", nargs="*", default=MAIN)
     ap.add_argument("--pages", type=int, default=0, help="grow the corpus to at least this many pages")
     ap.add_argument("--ids", nargs="*", help="re-run only these questions, e.g. after their wording was corrected")
     a = ap.parse_args()
@@ -230,6 +244,8 @@ def main():
     kbs["wiki"] = WikiGuide(Index(wiki, em), kbs["raw"])
     kbs["raw_vector"] = Index(raw, em, "vector", vec=kbs["raw"].vec)
     kbs["graph"] = Graph(pages, facts, kbs["raw"], em)
+    if "ms_graphrag" in a.only:
+        kbs["ms"] = Contexts(ROOT / f"data/cache/ms_contexts_{cfg['name']}.json")
     print(f"units: raw {len(raw)}, wiki {len(wiki)}, graph {len(kbs['graph'].nodes)}, {time.time() - t0:.0f}s", flush=True)
     skill = (ROOT / "skills/finance-calc/SKILL.md").read_text(encoding="utf-8").split("---", 2)[2].strip()
     out = ROOT / f"results/{cfg['name']}" / (f"pages_{len(pages)}" if a.pages else "")

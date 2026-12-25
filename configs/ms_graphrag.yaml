@@ -1,0 +1,23 @@
+# Microsoft GraphRAG 3.3.0. Everything not listed here is the package default (`graphrag init`), including all prompts,
+# entity types, chunk size, gleaning, clustering and local-search budget (12,000 tokens).
+# Changed only to fit this study: our own model servers, temperature 0 and seed as in every other configuration,
+# one JSON line per filing page, and the page header repeated on every chunk as for the other methods.
+completion_models:
+  default_completion_model:
+    model_provider: openai
+    model: qwen3-vl-30b-a3b
+    api_base: http://127.0.0.1:18012/v1
+    api_key: none
+    call_args: {temperature: 0.0, seed: 20261225}
+    retry: {type: exponential_backoff}
+embedding_models:
+  default_embedding_model:
+    model_provider: openai
+    model: bge-small
+    api_base: http://127.0.0.1:18020/v1
+    api_key: none
+    retry: {type: exponential_backoff}
+concurrent_requests: 36
+input: {type: jsonl, id_column: id, title_column: title, text_column: text}
+chunking: {type: tokens, size: 1200, overlap: 100, encoding_model: o200k_base, prepend_metadata: [page]}
+vector_store: {type: lancedb, db_uri: output/lancedb, vector_size: 384}
