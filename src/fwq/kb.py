@@ -3,6 +3,7 @@ import collections
 import hashlib
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
 from fastembed import TextEmbedding
@@ -45,13 +46,26 @@ def header(p):
 
 
 def embed(texts, model):
-    """Normalised embeddings, cached on disk by content."""
-    key = hashlib.sha256("\0".join([model, *texts]).encode()).hexdigest()[:24]
-    path = CACHE / f"vec/{key}.npy"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        np.save(path, _embed(texts, model))
-    return np.load(path)
+    """Normalised embeddings; each text is embedded once and kept on disk, so growing corpora reuse vectors."""
+    stem = CACHE / f"vec/{model.replace('/', '_')}"
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    keys = [hashlib.sha256(x.encode()).hexdigest()[:20] for x in texts]
+    have, vec = [], None
+    if stem.with_suffix(".json").exists():
+        have = json.loads(stem.with_suffix(".json").read_text())
+        vec = np.load(stem.with_suffix(".npy"))
+    pos = {k: i for i, k in enumerate(have)}
+    new = {k: x for k, x in zip(keys, texts) if k not in pos}
+    if new:
+        # similar lengths together: less padding, same vectors
+        order = sorted(new, key=lambda k: len(new[k]))
+        v = _embed([new[k] for k in order], model)
+        vec = v if vec is None else np.vstack([vec, v])
+        have += order
+        pos = {k: i for i, k in enumerate(have)}
+        np.save(stem.with_suffix(".npy"), vec)
+        stem.with_suffix(".json").write_text(json.dumps(have))
+    return vec[[pos[k] for k in keys]]
 
 
 def _embed(texts, model):
@@ -147,9 +161,16 @@ def extract_facts(pages, llm, name):
         return rec
 
     if todo:
-        for rec in llm.map(one, todo):
-            done[rec["page"]] = rec
         path.parent.mkdir(parents=True, exist_ok=True)
+        # Saved as they finish: waiting for whole batches left the GPU idle behind a few long pages.
+        with ThreadPoolExecutor(llm.workers) as ex, path.open("a", encoding="utf-8", newline="\n") as h:
+            for i, job in enumerate(as_completed([ex.submit(one, p) for p in todo]), 1):
+                rec = job.result()
+                done[rec["page"]] = rec
+                h.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                h.flush()
+                if i % 128 == 0 or i == len(todo):
+                    print(f"facts {i}/{len(todo)}", flush=True)
         rows = [json.dumps(done[k], ensure_ascii=False) for k in sorted(done)]
         path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return {k: done[k] for k in pages}

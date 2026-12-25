@@ -1,6 +1,7 @@
 """Run the eight configurations and score them."""
 import argparse
 import ast
+import itertools
 import json
 import math
 import operator
@@ -11,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
-from .data import ROOT, load, numbers, page_text
+from .data import ROOT, corpus, load, numbers, page_text
 from .kb import Graph, Index, WikiGuide, extract_facts, header, raw_units, wiki_units
 
 # name: (knowledge base, agent?, final check: None | "skill" | "plain")
@@ -47,23 +48,26 @@ PAGE_ID = r"[A-Z.]+/\d{4}/page_\d+\.pdf"
 
 
 class LLM:
-    def __init__(self, cfg, workers=16):
-        self.url = os.environ.get("FWQ_BASE_URL", "http://127.0.0.1:18012/v1") + "/chat/completions"
+    def __init__(self, cfg, workers=36):
+        # several comma-separated servers of the same model share the requests in turn
+        self.urls = [u.strip() + "/chat/completions" for u in os.environ.get("FWQ_BASE_URL", "http://127.0.0.1:18012/v1").split(",")]
+        self.turn = itertools.count()
         self.key = os.environ.get("FWQ_API_KEY", "none")
-        self.cfg, self.workers = cfg, workers
+        self.cfg, self.workers = cfg, workers * len(self.urls)
 
     def text(self, messages, max_tokens):
         body = {"model": self.cfg["model"], "temperature": self.cfg["temperature"], "seed": self.cfg["seed"],
                 "messages": messages, "max_tokens": max_tokens}
-        for attempt in range(3):
+        turn = next(self.turn)
+        for attempt in range(40):  # a dropped connection to the model server must not end the run
             try:
-                r = requests.post(self.url, json=body, headers={"Authorization": f"Bearer {self.key}"}, timeout=300)
+                r = requests.post(self.urls[(turn + attempt) % len(self.urls)], json=body, headers={"Authorization": f"Bearer {self.key}"}, timeout=300)
                 r.raise_for_status()
                 break
             except (requests.ConnectionError, requests.Timeout):
-                if attempt == 2:
+                if attempt == 39:
                     raise
-                time.sleep(3)
+                time.sleep(min(3 * (attempt + 1), 15))
         d = r.json()
         usage = {"in": d["usage"]["prompt_tokens"], "out": d["usage"]["completion_tokens"], "calls": 1}
         return d["choices"][0]["message"]["content"] or "", usage
@@ -208,9 +212,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/pilot.json")
     ap.add_argument("--only", nargs="*", default=list(CONFIGS))
+    ap.add_argument("--pages", type=int, default=0, help="grow the corpus to at least this many pages")
+    ap.add_argument("--ids", nargs="*", help="re-run only these questions, e.g. after their wording was corrected")
     a = ap.parse_args()
     cfg = json.loads((ROOT / a.config).read_text(encoding="utf-8"))
-    pages = {k: p for k, p in load()[0].items() if p["ticker"] in cfg["companies"]}
+    pages = corpus(load()[0], cfg, a.pages)
     qs = [json.loads(x) for x in (ROOT / f"data/questions/{cfg['name']}.jsonl").read_text(encoding="utf-8").splitlines()]
     llm = LLM(cfg)
     t0 = time.time()
@@ -226,16 +232,19 @@ def main():
     kbs["graph"] = Graph(pages, facts, kbs["raw"], em)
     print(f"units: raw {len(raw)}, wiki {len(wiki)}, graph {len(kbs['graph'].nodes)}, {time.time() - t0:.0f}s", flush=True)
     skill = (ROOT / "skills/finance-calc/SKILL.md").read_text(encoding="utf-8").split("---", 2)[2].strip()
-    out = ROOT / f"results/{cfg['name']}"
+    out = ROOT / f"results/{cfg['name']}" / (f"pages_{len(pages)}" if a.pages else "")
+    out.mkdir(parents=True, exist_ok=True)
     path = out / "predictions.jsonl"
     old = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
-    rows = [x for x in old if x["config"] not in a.only]
-    rows += llm.map(lambda t: solve(t[1], t[0], kbs, pages, llm, cfg, skill), [(c, q) for c in a.only for q in qs])
-    path.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + "\n", encoding="utf-8")
+    if a.ids:
+        qs = [q for q in qs if q["id"] in a.ids]
+    rows = [x for x in old if x["config"] not in a.only or (a.ids and x["id"] not in a.ids)]
+    for c in a.only:  # checkpoint after every configuration
+        rows += llm.map(lambda q: solve(q, c, kbs, pages, llm, cfg, skill), qs)
+        path.write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + "\n", encoding="utf-8")
+        print(c, summarise(rows)[c], f"{time.time() - t0:.0f}s", flush=True)
     s = summarise(rows)
     (out / "summary.json").write_text(json.dumps(s, indent=2, ensure_ascii=False), encoding="utf-8")
-    for c, v in s.items():
-        print(c, v)
     print(f"total {time.time() - t0:.0f}s")
 
 

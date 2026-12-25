@@ -1,0 +1,72 @@
+{
+  "hybrid_rag": {
+    "correct": "133/197",
+    "strict": "127/197",
+    "single": "110/147",
+    "cross": "23/50",
+    "answered": "180/197",
+    "abstain": 17,
+    "bad_output": 0,
+    "operands_seen": "150/197",
+    "calls": 1.0,
+    "tokens_in": 3632,
+    "tokens_out": 28,
+    "seconds": 9.8
+  },
+  "graph_rag": {
+    "correct": "146/197",
+    "strict": "139/197",
+    "single": "101/147",
+    "cross": "45/50",
+    "answered": "180/197",
+    "abstain": 15,
+    "bad_output": 2,
+    "operands_seen": "169/197",
+    "calls": 1.0,
+    "tokens_in": 4706,
+    "tokens_out": 32,
+    "seconds": 15.6
+  },
+  "agent_raw": {
+    "correct": "149/197",
+    "strict": "131/197",
+    "single": "115/147",
+    "cross": "34/50",
+    "answered": "184/197",
+    "abstain": 13,
+    "bad_output": 0,
+    "operands_seen": "162/197",
+    "calls": 3.0,
+    "tokens_in": 6286,
+    "tokens_out": 151,
+    "seconds": 12.1
+  },
+  "ours": {
+    "correct": "136/197",
+    "strict": "119/197",
+    "single": "94/147",
+    "cross": "42/50",
+    "answered": "170/197",
+    "abstain": 26,
+    "bad_output": 1,
+    "operands_seen": "152/197",
+    "calls": 4.0,
+    "tokens_in": 12219,
+    "tokens_out": 394,
+    "seconds": 33.8
+  },
+  "ours_wo_wiki": {
+    "correct": "153/197",
+    "strict": "140/197",
+    "single": "116/147",
+    "cross": "37/50",
+    "answered": "179/197",
+    "abstain": 18,
+    "bad_output": 0,
+    "operands_seen": "162/197",
+    "calls": 4.0,
+    "tokens_in": 9254,
+    "tokens_out": 376,
+    "seconds": 27.6
+  }
+}

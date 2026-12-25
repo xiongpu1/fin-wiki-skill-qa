@@ -70,6 +70,19 @@ def load():
     return pages, items
 
 
+def corpus(pages, cfg, size=0):
+    """Pages of the question companies; for size > 0 whole other companies are added in a fixed random order
+    until the corpus holds at least that many pages, so larger corpora contain the smaller ones."""
+    out = {k: p for k, p in pages.items() if p["ticker"] in cfg["companies"]}
+    others = sorted({p["ticker"] for p in pages.values()} - set(cfg["companies"]))
+    random.Random(cfg["seed"]).shuffle(others)
+    for tic in others:
+        if len(out) >= size:
+            break
+        out.update({k: p for k, p in pages.items() if p["ticker"] == tic})
+    return out
+
+
 def page_text(p):
     return "\n".join([p["pre"], p["table"], p["post"]])
 
