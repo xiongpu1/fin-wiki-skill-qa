@@ -19,6 +19,8 @@ Q = {q["id"]: q for q in map(json.loads, (ROOT / f"data/questions/{name}.jsonl")
 PAIRS = [("ours", "naive_rag"), ("ours", "hybrid_rag"), ("ours", "graph_rag"), ("ours", "agent_raw"),
          ("ours", "ours_wo_wiki"), ("ours", "ours_wo_agent"), ("ours", "ours_wo_skill")]
 EXPLORE = [("graph_rag", "hybrid_rag"), ("graph_rag", "agent_raw"), ("ours", "agent_raw"), ("ours", "ours_wo_wiki")]
+# Fixed before the added Microsoft GraphRAG run produced any answer; kept apart from the planned family above.
+ADDED = [("ms_graphrag", "graph_rag"), ("ms_graphrag", "hybrid_rag"), ("ms_graphrag", "ours")]
 KINDS = [("T", "表格"), ("X", "文本"), ("TX", "混合"), ("T2", "跨年份")]
 
 
@@ -62,7 +64,8 @@ def report(res, title):
         if c not in res:
             continue
         r = [res[c][i] for i in ids]
-        lo, hi = ci([x["correct"] for x in r], rng)
+        # own generator for the added row, so the intervals reported earlier stay the same
+        lo, hi = ci([x["correct"] for x in r], np.random.default_rng(20261225) if c == "ms_graphrag" else rng)
 
         def pct(xs, key="correct"):
             return f"{100 * sum(bool(x[key]) for x in xs) / len(xs):.1f}"
@@ -96,6 +99,20 @@ def report(res, title):
             l = sum(res[b][i]["correct"] and not res[a][i]["correct"] for i in k)
             cells.append(f"{w}/{l}，{mcnemar(w, l):.4f}")
         print(f"| {a} − {b} | " + " | ".join(cells) + " |")
+    if "ms_graphrag" in res:
+        rows = []
+        for a, b in ADDED:
+            row = []
+            for k in (ids, [i for i in ids if Q[i]["type"] != "cross"], [i for i in ids if Q[i]["type"] == "cross"]):
+                w = sum(res[a][i]["correct"] and not res[b][i]["correct"] for i in k)
+                l = sum(res[b][i]["correct"] and not res[a][i]["correct"] for i in k)
+                row.append((w, l, mcnemar(w, l)))
+            rows.append(row)
+        adj = holm([r[0][2] for r in rows])
+        print("\n主实验之后补充的官方 GraphRAG（比较对象在得到作答前确定，总体 p 在这 3 项内做 Holm 校正，分题型 p 未校正）\n\n"
+              "| 比较 | 总体 | 总体 p（Holm 校正） | 单页题 | 跨年份题 |\n|---|---|---|---|---|")
+        for (a, b), r, h in zip(ADDED, rows, adj):
+            print(f"| {a} − {b} | " + " | ".join([f"{r[0][0]}/{r[0][1]}，{r[0][2]:.4f}", f"{h:.4f}"] + [f"{w}/{l}，{p:.4f}" for w, l, p in r[1:]]) + " |")
 
 
 print(f"题数 {len(Q)}")

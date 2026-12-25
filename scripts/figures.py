@@ -17,7 +17,7 @@ out.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.family": ["Microsoft YaHei"], "font.size": 9, "axes.unicode_minus": False, "text.color": "#191919",
                      "axes.labelcolor": "#666666", "xtick.color": "#666666", "ytick.color": "#191919"})
 NAME = {"naive_rag": "向量 RAG", "hybrid_rag": "混合检索 RAG", "graph_rag": "轻量图谱 RAG", "agent_raw": "智能体＋原文", "ours": "完整方法",
-        "ours_wo_wiki": "去掉 Wiki", "ours_wo_agent": "去掉智能体", "ours_wo_skill": "去掉 Skill 规则"}
+        "ours_wo_wiki": "去掉 Wiki", "ours_wo_agent": "去掉智能体", "ours_wo_skill": "去掉 Skill 规则", "ms_graphrag": "微软 GraphRAG"}
 BLUE, ORANGE, AQUA, YELLOW, PINK = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
 
 
