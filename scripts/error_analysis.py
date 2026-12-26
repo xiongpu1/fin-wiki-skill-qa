@@ -96,7 +96,8 @@ for c in A.CONFIGS:
             got |= {u.split("#")[0] for u in e.get("retrieved", []) if "#" in u}
             if e.get("found"):
                 got |= set(re.findall(r"\w+/\d{4}/page_\d+\.pdf", e["open"]))
-        reach += set(A.Q[i]["pages"]) <= got
+        # the official GraphRAG returns one text block; its page headers show which filing pages are inside
+        reach += res[c][i]["gold_pages_seen"] if c == "ms_graphrag" else set(A.Q[i]["pages"]) <= got
     seen = [x for x in res[c].values() if x["operands_seen"]]
     out.append(f"| {c} | {reach}/{len(s)} | {sum(res[c][i]['operands_seen'] for i in s)}/{len(s)} | {sum(res[c][i]['operands_seen'] for i in t)}/{len(t)} | {sum(x['correct'] for x in seen)}/{len(seen)} |")
 skipped, vetoed = {}, []

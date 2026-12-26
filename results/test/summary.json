@@ -110,5 +110,19 @@
     "tokens_in": 11856,
     "tokens_out": 253,
     "seconds": 16.4
+  },
+  "ms_graphrag": {
+    "correct": "97/197",
+    "strict": "91/197",
+    "single": "76/147",
+    "cross": "21/50",
+    "answered": "146/197",
+    "abstain": 51,
+    "bad_output": 0,
+    "operands_seen": "116/197",
+    "calls": 1.0,
+    "tokens_in": 10395,
+    "tokens_out": 24,
+    "seconds": 16.5
   }
 }
