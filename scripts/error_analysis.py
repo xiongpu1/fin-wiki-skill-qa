@@ -114,7 +114,7 @@ out.append(f"""
 - Wiki 限定了原文范围：WikiGuide 只从 Wiki 命中条目所引用的页里取原文。Wiki 漏掉或没搜到某页时，该页原文也不会出现。因此 ours 与 ours_wo_wiki 的差别是“用 Wiki 限定原文范围”这种用法的效果，不代表所有 Wiki 用法。
 - 每步只执行第一个动作：模型同时写 SEARCH 和 OPEN 时，OPEN 被忽略。涉及 {len(skipped)} 题，其中 {sum(not ok[i]['correct'] for i in skipped)} 题答错；被忽略的正是标准页的有 {sum(skipped.values())} 题，其中 {sum(v and not ok[i]['correct'] for i, v in skipped.items())} 题答错。其他智能体配置也有同样的规则。
 - 核对步骤不能撤回答案：有 {len(vetoed)} 题核对时改答“证据不足”，系统仍保留原答案，其中 {sum(not ok[i]['correct'] for i in vetoed)} 题答错。
-- 分类由 AI 辅助完成；需要读题判断的 {len(READ)} 题由作者复核（复核完成前为暂定）。""")
+- 分类由 AI 辅助完成；需要读题判断的 {len(READ)} 题已由作者复核，均同意（2026-12-26）。""")
 (A.base / "error_analysis.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print("\n".join(out))
 
